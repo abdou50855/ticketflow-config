@@ -4,3 +4,29 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
   instance:
     prefer-ip-address: true
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+ticketflow:
+  kafka:
+    topics:
+      booking-created: ticketflow.booking.created
+      booking-confirmed: ticketflow.booking.confirmed
+      booking-cancelled: ticketflow.booking.cancelled
+      payment-succeeded: ticketflow.payment.succeeded
+      payment-failed: ticketflow.payment.failed
+      event-published: ticketflow.event.published
+      event-cancelled: ticketflow.event.cancelled
+      customer-created: ticketflow.customer.created
