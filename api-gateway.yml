@@ -52,6 +52,12 @@ spring:
                 - Path=/api/notifications/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
+            - id: ai-assistant-service
+              uri: lb://ai-assistant-service
+              predicates:
+                - Path=/api/assistant/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
 
 management:
   endpoint:
