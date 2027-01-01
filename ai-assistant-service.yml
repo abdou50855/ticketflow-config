@@ -1,2 +1,27 @@
 server:
   port: 8086
+
+spring:
+  ai:
+    model:
+      chat: openai
+    openai:
+      base-url: https://groq.com
+      api-key: ${GROQ_API_KEY}
+      chat:
+        options:
+          model: llama-3.3-70b-versatile
+          temperature: 0.2
+          max-tokens: 512
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+ticketflow:
+  assistant:
+    max-message-length: 500
+    memory-messages: 10
+    requests-per-minute: 10
