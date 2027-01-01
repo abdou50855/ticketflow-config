@@ -15,7 +15,7 @@ spring:
       api-key: ${GROQ_API_KEY}
       chat:
         options:
-          model: openai/gpt-oss-20b
+          model: qwen/qwen3.8-27b
           temperature: 0.2
           max-tokens: 512
 
