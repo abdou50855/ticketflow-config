@@ -4,7 +4,7 @@ server:
 groq:
   sub: api
   domain: groq.com
-  path: /openai
+  path: /openai/v1
 
 spring:
   ai:
