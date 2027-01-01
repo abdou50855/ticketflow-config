@@ -1,12 +1,16 @@
 server:
   port: 8086
 
+groq:
+  host: https://groq.com
+  path: /openai
+
 spring:
   ai:
     model:
       chat: openai
     openai:
-      base-url: https://groq.com
+      base-url: https://${groq.host}${groq.path}
       api-key: ${GROQ_API_KEY}
       chat:
         options:
