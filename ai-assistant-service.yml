@@ -2,7 +2,8 @@ server:
   port: 8086
 
 groq:
-  host: https://groq.com
+  sub: api
+  domain: groq.com
   path: /openai
 
 spring:
@@ -10,7 +11,7 @@ spring:
     model:
       chat: openai
     openai:
-      base-url: https://${groq.host}${groq.path}
+      base-url: https://${groq.sub}.${groq.domain}${groq.path}
       api-key: ${GROQ_API_KEY}
       chat:
         options:
